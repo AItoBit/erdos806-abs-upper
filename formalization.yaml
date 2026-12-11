@@ -1,0 +1,68 @@
+version: "v0.4"
+project:
+  name: "Small additive bases for Erdős problem 806"
+  description: >-
+    Alon, Bukh and Sudakov bounded the size of an additive basis for a set of at
+    most √n integers in [1,n]. For every sufficiently large n and every such
+    set A, the formalization constructs a finite set B of integers with
+    A contained in B+B and |B| at most 320 √n log(log n)/log n.
+    The proof selects a growing integer parameter in a finite base-digit
+    covering construction.
+  authors: ["AItoBit"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["AItoBit"]
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B13", "05D05"]
+sources:
+  - title: "Discrete Kakeya-type problems and small bases"
+    authors: ["Noga Alon", "Boris Bukh", "Benny Sudakov"]
+    type: "article"
+    id: "doi:10.1007/s11856-009-0115-9"
+    location: "https://doi.org/10.1007/s11856-009-0115-9"
+    relationship: "formalizes"
+    note: "The upper bound for the Erdős–Newman integer basis problem described in the introduction."
+  - title: "Erdős problem 806, finite base-digit construction"
+    authors: ["Codex", "GPT-5.6 Sol"]
+    type: "formalization"
+    location: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos806.lean"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "FiniteCover.lean retains the finite covering theorem and selected integer-root estimates."
+related_formalizations:
+  - id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos806.lean"
+    relationship: "builds-on"
+    note: "The earlier proof gives the qualitative little-o result. This development proves the quantitative logarithmic rate."
+status:
+  scope: "The quantitative upper bound for integer additive bases in Erdős problem 806."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "Codex"
+      tool_setup: "Lean 4, Mathlib, Lake, and separate proof and statement review."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "hosted CPU"
+      prompting_notes: "Prove the quantitative estimate using the earlier finite_cover lemma."
+  spend_usd: "not tracked"
+  notes: "The project extends the attributed finite construction with parameter estimates and a proof of the advertised bound."
+fidelity:
+  divergences: "The absolute constant is specialized to 320 in the proof. The advertised statement uses the existential constant of Formal Conjectures."
+review:
+  status: "Self-assessed with independent automated statement review"
+  reviewers: []
+  notes: "The statement is compared against the published integer-interval formulation and the existing Formal Conjectures declaration."
+alignment:
+  namespace: "Erdos806"
+  statements:
+    - source: "Upper bound for the Erdős–Newman integer additive basis problem"
+      lean: "Erdos806.erdos_806.variants.alon_bukh_sudakov"
+      module: "Solution"
+      status: "proved"
+      note: "An absolute constant works simultaneously for all admissible sets at each sufficiently large n."
+acknowledgements: "Alon, Bukh and Sudakov for the mathematical result, plby/lean-proofs and its credited formalizers for the finite construction, and the Lean and Mathlib communities."
